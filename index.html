@@ -1,0 +1,393 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>VIT Pune | Placement Portal</title>
+<style>
+:root{--ink:#19223a;--muted:#56647b;--line:#e2e7ef;--blue:#234fc6;--paper:#f4f6fa;--nav:#121d36;--green:#146245}
+*{box-sizing:border-box}
+body{margin:0;background:var(--paper);color:var(--ink);font:15px/1.5 Inter,system-ui,sans-serif}
+button,a,input{font:inherit}
+button,a{touch-action:manipulation}
+button{cursor:pointer}
+button:disabled{cursor:default}
+:focus-visible{outline:3px solid #6990ff;outline-offset:3px}
+.shell{min-height:100vh;display:grid;grid-template-columns:248px minmax(0,1fr)}
+aside{background:var(--nav);color:#e5ebfa;display:flex;flex-direction:column;padding:25px 16px;gap:30px}
+.brand{display:flex;align-items:center;gap:12px;padding:0 8px}
+.seal{width:43px;height:43px;display:grid;place-items:center;border:1px solid #8c9cc2;background:#233153;border-radius:11px;color:white;font:bold 17px Georgia,serif}
+.brand strong,.brand small{display:block}.brand small{color:#bac7e1}
+nav{display:grid;gap:6px}
+nav a{color:#c8d4ec;text-decoration:none;border-radius:8px;padding:11px 13px;display:flex;gap:13px;align-items:center;font-weight:600}
+nav a[aria-current]{background:#2b4276;color:white}
+nav a:hover{background:#23365f}
+.side-label,.eyebrow{font-size:11px;letter-spacing:.12em;text-transform:uppercase;font-weight:800}
+.side-label{color:#a8b8dc;margin:0 0 3px 13px}
+.side-note{margin-top:auto;padding:14px 10px 0;border-top:1px solid #394665;color:#b9c6e0;font-size:12px}
+.topbar{background:white;border-bottom:1px solid var(--line);display:flex;align-items:center;justify-content:space-between;gap:14px;padding:15px 32px}
+.topbar strong,.account small{display:block}.account{display:flex;align-items:center;gap:10px}.account small{color:var(--muted)}
+.avatar{border-radius:50%;background:#e8efff;color:#213d83;display:grid;place-items:center;width:39px;height:39px;font-weight:800}
+main{max-width:1370px;margin:auto;padding:29px 32px 45px}
+h1,h2,h3,p{margin:0}
+h1{font-size:clamp(27px,3.2vw,38px);letter-spacing:-.035em;line-height:1.16}
+h2{font-size:19px;letter-spacing:-.02em}
+h3{font-size:15px}
+.muted,small{color:var(--muted)}
+.hero{background:linear-gradient(112deg,#182f68,#25499a);color:white;border-radius:15px;padding:30px;display:flex;align-items:center;justify-content:space-between;gap:20px;position:relative;overflow:hidden}
+.hero::after{content:"";position:absolute;right:-85px;top:-215px;width:420px;height:420px;border:1px solid #ffffff38;border-radius:50%;box-shadow:0 0 0 24px #ffffff0e,0 0 0 55px #ffffff0b,0 0 0 88px #ffffff09;pointer-events:none}
+.hero h1{margin:8px 0}.hero p,.hero .eyebrow{color:#e0e9ff}.hero a{z-index:1;flex-shrink:0}
+.btn{background:var(--blue);color:white;border:1px solid transparent;border-radius:8px;padding:8px 13px;display:inline-block;text-decoration:none;font-weight:700;text-align:center}
+.btn:hover{filter:brightness(.9)}.btn.light{background:white;color:#253e78}
+.btn.secondary{background:white;border-color:var(--line);color:var(--blue)}
+.btn:disabled{background:#e8edf4;color:#4c5e78}
+.stats{display:grid;grid-template-columns:repeat(3,1fr);gap:16px;margin:19px 0}
+.stat,.panel{border:1px solid var(--line);background:white;border-radius:12px;box-shadow:0 2px 4px #17264406}
+.stat{display:flex;align-items:center;gap:13px;padding:16px;color:inherit;text-decoration:none}
+.stat:hover{border-color:#95ace8}.stat strong{display:block;font-size:25px;line-height:1.15}.stat small{font-weight:650}
+.stat-icon,.mark{flex:none;width:42px;height:42px;border-radius:9px;background:#e9efff;color:#274896;display:grid;place-items:center;font-weight:800}
+.stat:nth-child(2) .stat-icon,.mark.teal{background:#e0f3ee;color:#135e4c}
+.stat:nth-child(3) .stat-icon,.mark.violet{background:#f0eafb;color:#5d3d8e}
+.grid{display:grid;grid-template-columns:1.45fr 1fr;gap:18px}
+.panel{padding:19px}
+.panel-head,.row,.banner{display:flex;align-items:center;justify-content:space-between;gap:13px}
+.panel-head{margin-bottom:12px}
+.panel-head a,.link{color:var(--blue);font-size:13px;font-weight:750;text-decoration:none}
+.row{padding:13px 0;border-top:1px solid var(--line)}
+.row-info{flex:1;min-width:0}.row-info small{display:block;margin-top:2px}
+.badge{border-radius:30px;padding:4px 8px;background:#e9efff;color:#244586;font-size:11px;font-weight:800;display:inline-block;white-space:nowrap}
+.badge.green{background:#e2f5ec;color:var(--green)}
+.banner{background:#ecf1ff;border:1px solid #d9e3ff;border-radius:12px;padding:16px 19px;margin:18px 0}
+.banner p{margin-top:3px;font-size:13px;color:var(--muted)}
+.date{background:#f1f4f9;color:#344565;border-radius:8px;min-width:47px;padding:5px;text-align:center;font-size:11px;font-weight:700}
+.date strong{display:block;font-size:19px;line-height:1.1}
+.page-heading{margin:0 0 20px}.page-heading p{margin-top:6px;color:var(--muted)}
+.stack{display:grid;gap:15px}.stack .row:first-child{border-top:0;padding-top:0}
+.detail{max-width:810px}.timeline{padding-left:21px;margin:18px 0}.timeline li{padding:5px 0}
+.cv-actions{margin-top:18px;display:flex;align-items:center;gap:12px;flex-wrap:wrap}
+#notice{position:fixed;bottom:20px;right:20px;background:#182d50;color:white;border-radius:8px;padding:11px 16px;box-shadow:0 5px 25px #16244033;z-index:2}
+#notice:empty{display:none}
+@media(max-width:1030px){.grid{grid-template-columns:1fr}.shell{grid-template-columns:205px minmax(0,1fr)}}
+@media(max-width:720px){.shell{display:block}aside{padding:12px 14px;gap:12px}.brand{padding:0}.side-note,.side-label{display:none}nav{grid-template-columns:repeat(5,1fr);gap:3px}nav a{padding:8px 2px;justify-content:center;text-align:center;font-size:11px;gap:0}nav a span{display:none}.topbar{padding:10px 14px;font-size:12px}.avatar{width:32px;height:32px}main{padding:16px 13px 30px}.hero{padding:20px;align-items:flex-start;flex-direction:column}.stats{gap:6px;margin:12px 0}.stat{padding:8px;gap:6px}.stat-icon{display:none}.stat strong{font-size:20px}.stat small{font-size:11px}.panel,.banner{padding:13px}.row{gap:8px}.row .btn{padding:6px 8px}.banner{align-items:flex-start}.mark{width:34px;height:34px}}
+
+/* Campus portal layout */
+:root{--ink:#20394c;--muted:#637484;--line:#dce3e8;--blue:#24516c;--paper:#f6f8fa;--nav:#fff}
+body{font-family:Arial,Helvetica,sans-serif;font-size:14px}
+.shell{grid-template-columns:222px minmax(0,1fr)}
+aside{color:#294b65;border-right:1px solid var(--line);padding:22px 12px;gap:28px}
+.brand{gap:10px}.brand small{color:#677d8c}.seal{background:#234e69;border-radius:5px;border:0}
+nav a{color:#3e5d74;border-radius:5px;font-size:13px;padding:12px}
+nav a[aria-current]{background:#e7eff5;color:#183e5b;border-left:3px solid #2f637f}
+nav a:hover{background:#eff4f8}.side-label{color:#728595}.side-note{border-color:var(--line);color:#738391}
+.topbar{background:linear-gradient(110deg,#17364c,#2e5c72);color:white;padding:16px 27px}
+.topbar .muted,.account small{color:#c7dbe5}.avatar{background:#fff;color:#2b5771}
+main{max-width:none;padding:25px 27px}
+h1{font-size:25px;letter-spacing:-.02em}h2{font-size:17px}
+.page-heading{border-bottom:1px solid var(--line);padding-bottom:17px}
+.page-heading p{font-size:13px}
+.panel,.stat{border-radius:5px;box-shadow:0 2px 5px #17364c0b}
+.hero{background:white;border:1px solid var(--line);color:var(--ink);border-radius:5px;padding:24px}
+.hero::after{display:none}.hero p,.hero .eyebrow{color:var(--muted)}.hero .btn.light{background:#24516c;color:white}
+.btn{border-radius:4px;font-size:13px;padding:9px 15px}
+.banner{background:#edf5f7;border-color:#d5e5e9;border-radius:5px}
+.stat-icon,.mark{border-radius:4px;background:#edf2f6;color:#355a73}
+.badge{border-radius:4px}.date{border-radius:4px}
+.table-wrap{overflow:auto}.company-table{width:100%;border-collapse:collapse;white-space:nowrap;text-align:left}
+.company-table th{font-size:12px;color:#627789;background:#f7f9fb;font-weight:600}
+.company-table th,.company-table td{padding:18px 16px;border-bottom:1px solid var(--line)}
+.company-table td{font-size:13px}.company-table td small{display:block;margin-top:5px}
+.company-table tbody tr:hover{background:#fafcfd}
+.search-box{display:flex;align-items:center;gap:12px;margin-bottom:17px}
+.search-box input{width:360px;max-width:100%;border:1px solid var(--line);border-radius:4px;padding:10px 12px;background:#fff;color:var(--ink)}
+.application-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:18px}
+.application-card{display:flex;flex-direction:column;gap:20px;padding:21px;background:#fff;border:1px solid var(--line);border-radius:5px;box-shadow:0 2px 5px #17364c10}
+.application-card h2{padding-bottom:14px;border-bottom:1px solid var(--line)}
+.application-card dl{display:grid;grid-template-columns:1fr 1.2fr;gap:18px 10px;margin:0;font-size:13px}
+.application-card dt{color:var(--muted)}.application-card dd{margin:0;font-weight:600}
+.application-card .card-footer{display:flex;justify-content:space-between;align-items:center;margin-top:auto;gap:8px}
+@media(max-width:1100px){.application-grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:720px){.shell{display:block}aside{padding:12px;border-right:0;gap:10px}.topbar{padding:13px}main{padding:18px 13px}.application-grid{grid-template-columns:1fr}nav a{padding:8px 2px;font-size:11px}.company-table th,.company-table td{padding:12px}.hero{padding:18px}}
+
+:root{--ink:#172d40;--paper:#fafafa;--line:#ddd;--blue:#173a58}
+body{font-family:"Arial Narrow",Arial,sans-serif;font-size:14px;color:#132b3e}
+.shell{display:block;padding-top:65px}
+aside{position:fixed;top:65px;bottom:0;left:0;width:80px;padding:10px 0;background:#fff;z-index:5;overflow:hidden;transition:width .16s;border-right:1px solid #ddd;gap:12px}
+aside:hover,aside:focus-within{width:267px;box-shadow:2px 0 8px #0001}
+.brand,.side-note{display:none}
+nav{gap:1px}nav a{white-space:nowrap;height:35px;border-radius:0 24px 24px 0;margin-right:7px;font-size:12px;padding:8px 0 8px 40px;gap:20px;font-weight:400;color:#355777}
+nav a span{width:14px;flex:none;display:inline-block;font-size:17px}
+nav a[aria-current]{background:linear-gradient(#5e8198,#0c2441);color:white;border:0;box-shadow:0 3px 5px #0003;font-weight:bold}
+.side-label{font-size:10px;letter-spacing:.03em;margin:9px 0 15px 20px}
+.menu-search{margin:0 9px;width:calc(100% - 18px);padding:6px 10px;border:1px solid #d1e0ed;background:#f1f6fb;border-radius:25px;font-size:12px}
+.topbar{position:fixed;top:0;left:0;right:0;height:65px;z-index:6;padding:0 18px;background:#244956;border:0;box-shadow:0 2px 5px #0003}
+.topbar>div:first-child{margin-left:127px;background:#183748;padding:6px 3px;font-size:14px;color:white;font-weight:400}
+.topbar .account{background:#7297a5;padding-left:12px}
+.avatar{width:48px;height:48px;font-size:23px;font-weight:400;color:#405ac8}
+.topbar .account small{display:none}
+main{margin-left:80px;padding:24px 25px;max-width:none}
+.page-heading{padding:0;border:0;margin:0 0 21px}
+.page-heading h1{background:linear-gradient(#5e8198,#0b2442);color:white;font-size:20px;font-weight:400;padding:11px 16px;box-shadow:0 3px 6px #0004;letter-spacing:0}
+.page-heading p{display:none}
+.panel{border-radius:0;box-shadow:0 1px 2px #0004;padding:16px}
+.company-table th{background:#fff;color:#666;font-size:12px}
+.company-table td{font-size:14px}.company-table td,.company-table th{padding:15px 0 15px 16px}
+.company-table tbody tr:hover{background:#eee}
+.search-box{margin:0 0 16px;display:block}.search-box label{display:none}
+.search-box input{border:0;border-bottom:1px solid #aaa;border-radius:0;width:55%;padding:8px 0;font-size:16px}
+.application-grid{gap:14px;padding:0 16px}.application-card{border:1px solid #eee;border-radius:4px;box-shadow:0 2px 3px #0006;padding:16px;min-height:355px;gap:24px}
+.application-card h2{font-size:16px;border:0;padding:0}
+.application-card dl{margin:8px 24px;gap:27px 25px;text-align:center;font-size:14px;grid-template-columns:1fr 1fr}
+.application-card dt{color:#132b3e}.application-card dd{color:#222}
+.application-card .card-footer{margin-top:auto;flex-wrap:wrap}.badge.green{background:none;color:#4ebd4a;font-size:14px}
+.btn{background:linear-gradient(#60859d,#09223e);border-radius:3px;box-shadow:0 2px 4px #0004;color:#fff}
+.btn.secondary{background:linear-gradient(#60859d,#09223e);color:white;border:0}
+.profile-grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px 24px}
+.profile-tile{background:#fff;border:1px solid #eee;border-radius:4px;box-shadow:0 3px 6px #0005;min-height:215px;padding:24px 12px 20px;text-align:center;color:#222}
+.profile-tile .profile-icon{font-size:37px;color:#327b9c;border:1px solid #fff0d3;border-radius:50%;width:70px;height:70px;display:grid;place-items:center;margin:0 auto 24px}
+.profile-tile summary{cursor:pointer;font-size:18px;font-weight:bold;list-style:none}
+.profile-tile summary::after{content:"⊕";display:block;text-align:right;color:#777;margin-top:16px}
+.profile-tile p{padding:12px 0;font-size:14px}.profile-tile input{max-width:100%;font-size:12px}
+@media(max-width:1000px){.profile-grid{grid-template-columns:repeat(2,minmax(0,1fr))}.application-grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:720px){aside{width:52px}nav{display:grid;grid-template-columns:1fr}nav a{padding-left:18px;justify-content:start;font-size:12px}nav a span{display:inline-block}.side-label{display:block;margin-left:6px;font-size:9px}main{margin-left:52px;padding:15px 10px}.topbar>div:first-child{font-size:11px;margin-left:120px}.topbar .account{padding-left:0}.avatar{width:35px;height:35px}.application-grid{grid-template-columns:1fr;padding:0}.profile-grid{grid-template-columns:1fr}.company-table{min-width:800px}}
+
+/* Responsive header and navigation corrections. */
+.topbar{background:linear-gradient(105deg,#162f40 0%,#244b60 65%,#799ba6 100%);gap:16px}
+.header-brand{display:flex;flex-direction:column;align-items:flex-end;flex:none;color:white;text-decoration:none;line-height:1}
+.header-brand strong{font-size:29px;font-weight:600;letter-spacing:-1px}
+.header-brand span{font-size:11px;letter-spacing:1px;font-style:italic;background:#f5a000;padding:3px 8px;border-radius:1px}
+.topbar>div.student-identity{margin:0;padding:0;background:none;display:flex;align-items:center;gap:10px;flex:1;min-width:0;font-size:14px}
+.student-identity span{white-space:nowrap}.student-identity span:last-child{overflow:hidden;text-overflow:ellipsis}
+.topbar .account{background:none;padding:0;flex:none}
+nav a[hidden]{display:none}
+.profile-grid{align-items:start}.profile-tile{min-width:0}
+.profile-tile[open] summary::after{content:"⊖"}
+.profile-tile p{overflow-wrap:anywhere}
+.company-table tr[hidden]{display:none}
+@media(max-width:720px){
+.topbar{padding:0 10px;gap:12px}.header-brand strong{font-size:23px}.header-brand span{font-size:9px}
+.topbar>div.student-identity{font-size:12px;display:flex;align-items:flex-start;flex-direction:column;gap:3px}
+.student-identity span{max-width:100%}
+aside:hover,aside:focus-within{width:245px}
+nav a{gap:20px;text-align:left}
+}
+</style>
+</head>
+<body>
+<div class="shell">
+<aside>
+  <div class="brand"><span class="seal" aria-hidden="true">VIT</span><div><strong>VIT Pune</strong><small>Training &amp; Placement</small></div></div>
+  <input class="menu-search" type="search" placeholder="Search menu..." aria-label="Search menu"><nav aria-label="Placement portal">
+    <p class="side-label">STUDENT</p>
+    <a href="#dashboard"><span aria-hidden="true">▣</span> Companies Dashboard</a>
+    <a href="#apply"><span aria-hidden="true">⊕</span> Apply New</a>
+    <a href="#scheduled"><span aria-hidden="true">▤</span> Scheduled Companies</a>
+    <a href="#track"><span aria-hidden="true">◷</span> Track Application</a>
+    <a href="#cv"><span aria-hidden="true">▧</span> Fill Profile / CV</a>
+  </nav>
+  <div class="side-note">Academic year 2026–27<br>Training &amp; Placement Office</div>
+</aside>
+<div>
+  <header class="topbar"><a class="header-brand" href="#dashboard" aria-label="Eduplus campus home"><strong>eduplus</strong><span>campus</span></a><div class="student-identity"><span>1252030009</span><span>Krushnansh Meher</span></div><div class="account"><a class="avatar" href="#cv" aria-label="User profile" style="text-decoration:none">M</a></div></header>
+  <main id="main"></main>
+</div>
+</div>
+<div id="notice" role="status"></div>
+<script>
+'use strict';
+
+// Update this URL when the shortlist spreadsheet changes.
+const SHORTLIST_URL = 'https://docs.google.com/spreadsheets/d/1hyFlCRyE4ZomIoEeYZUSuccTXdHlRynTbJaMay_qsI4/edit?usp=sharing';
+
+const openings = [
+  { id: 'meridian', company: 'Meridian Stack', initials: 'MS', role: 'Graduate Software Engineer', location: 'Pune', deadline: '08 Jan 2027', tone: '' },
+  { id: 'kairo', company: 'Kairo Circuits', initials: 'KC', role: 'Embedded Systems Trainee', location: 'Bengaluru', deadline: '12 Jan 2027', tone: 'teal' },
+  { id: 'novara', company: 'Novara Analytics', initials: 'NA', role: 'Associate Data Analyst', location: 'Hyderabad', deadline: '15 Jan 2027', tone: 'violet' }
+];
+const drives = [
+  { day: '06', company: 'Fieldcrest Systems', round: 'Online aptitude assessment', time: '10:00 AM IST', venue: 'Online' },
+  { day: '09', company: 'Asterwheel Mobility', round: 'Pre-placement talk', time: '2:00 PM IST', venue: 'Seminar Hall, VIT Pune' }
+];
+const ongoing = { company: 'Crestline Digital', initials: 'CD', role: 'Associate Software Engineer' };
+const storageKey = 'vit-placement-demo.applications.v1';
+const main = document.querySelector('#main');
+const notice = document.querySelector('#notice');
+let noticeTimer;
+let cvName = '';
+
+function loadApplications() {
+  try {
+    const saved = JSON.parse(localStorage.getItem(storageKey) || '[]');
+    return new Set(Array.isArray(saved) ? saved.filter(id => openings.some(role => role.id === id)) : []);
+  } catch {
+    return new Set();
+  }
+}
+const applied = loadApplications();
+
+function showNotice(message) {
+  clearTimeout(noticeTimer);
+  notice.textContent = message;
+  noticeTimer = setTimeout(() => { notice.textContent = ''; }, 4000);
+}
+
+function heading(title, subtitle) {
+  return `<div class="page-heading"><h1>${title}</h1><p>${subtitle}</p></div>`;
+}
+
+function openingRows(roles) {
+  if (!roles.length) return '<p class="muted">You’ve applied to all available openings.</p>';
+  return roles.map(role => {
+    const submitted = applied.has(role.id);
+    return `<article class="row"><span class="mark ${role.tone}" aria-hidden="true">${role.initials}</span>
+      <div class="row-info"><h3>${role.company}</h3><small>${role.role} · ${role.location}</small><small>Apply by ${role.deadline}</small></div>
+      <button type="button" class="btn ${submitted ? 'secondary' : ''}" data-apply="${role.id}" aria-label="${submitted ? 'Applied to' : 'Apply to'} ${role.company}" ${submitted ? 'disabled' : ''}>${submitted ? 'Applied' : 'Apply'}</button></article>`;
+  }).join('');
+}
+
+function driveRows() {
+  return drives.map(drive => `<article class="row"><time class="date" datetime="2027-01-${drive.day}"><strong>${drive.day}</strong> JAN</time>
+    <div class="row-info"><h3>${drive.company}</h3><small>${drive.round} · ${drive.time}</small><small>${drive.venue}</small></div></article>`).join('');
+}
+
+function dashboard() {
+  const available = openings.filter(role => !applied.has(role.id));
+  return `<section class="hero"><div><div class="eyebrow">Placement season 2026–27</div><h1>Welcome, Krushnansh.</h1><p>Apply for campus roles and keep track of your placement updates.</p></div><a class="btn light" href="#apply">Browse openings →</a></section>
+    <div class="stats">
+      <a class="stat" href="#apply"><span class="stat-icon" aria-hidden="true">⊕</span><div><strong>${available.length}</strong><small>Open opportunities</small></div></a>
+      <a class="stat" href="#scheduled"><span class="stat-icon" aria-hidden="true">▤</span><div><strong>${drives.length}</strong><small>Scheduled drives</small></div></a>
+      <a class="stat" href="#track"><span class="stat-icon" aria-hidden="true">◷</span><div><strong>${applied.size + 1}</strong><small>Applications</small></div></a>
+    </div>
+    <section class="banner"><div><span class="badge green">Shortlist Declared</span><h2>${ongoing.company}</h2><p>View your shortlist result and the full selection list.</p></div><a class="btn secondary" href="#shortlist">View update →</a></section>
+    <div class="grid"><section class="panel"><div class="panel-head"><h2>Apply New</h2><a href="#apply">All openings →</a></div>${openingRows(available.slice(0,2))}</section>
+    <section class="panel"><div class="panel-head"><h2>Upcoming Drives</h2><a href="#scheduled">Full schedule →</a></div>${driveRows()}</section></div>`;
+}
+
+function tracker() {
+  const roles = [{ ...ongoing, id: 'ongoing', deadline: '21 Dec 2026' }, ...openings.filter(role => applied.has(role.id))];
+  return heading('Track Application', 'Applied companies and selection updates') + '<div class="application-grid">' + roles.map(role => {
+    const ongoingApplication = role.id === 'ongoing';
+    return `<article class="application-card"><h2>${role.company}</h2>
+      <dl><dt>Position</dt><dd>${role.role}</dd><dt>Company type</dt><dd>Regular</dd><dt>Academic year</dt><dd>2026–27</dd><dt>Application status</dt><dd>${ongoingApplication ? 'Ongoing' : 'Submitted'}</dd></dl>
+      <div class="card-footer"><span class="badge green">${ongoingApplication ? 'Shortlist Declared' : 'Applied ✓'}</span>${ongoingApplication ? '<a class="btn" href="#shortlist">View details →</a>' + shortlistLink() : ''}</div></article>`;
+  }).join('') + '</div>';
+}
+
+function companyTable() {
+  return 
+    `<section class="panel"><div class="search-box"><label for="company-search">Search</label><input id="company-search" type="search" placeholder="Company, position or location"></div>
+    <div class="table-wrap"><table class="company-table"><thead><tr><th>Company</th><th>Position</th><th>Location</th><th>Registration closes</th><th>Academic year</th><th>Application</th></tr></thead><tbody>${openings.map(role =>
+      `<tr data-company><td><strong>${role.company}</strong></td><td>${role.role}</td><td>${role.location}</td><td>${role.deadline}</td><td>2026–27</td><td><button class="btn" data-apply="${role.id}" ${applied.has(role.id) ? 'disabled' : ''}>${applied.has(role.id) ? 'Applied' : 'Apply'}</button></td></tr>`
+    ).join('')}</tbody></table></div><p id="search-empty" class="muted" hidden>No matching openings.</p></section>`;
+}
+
+function shortlist() {
+  return `<a href="#track" class="link">← Track Application</a><div class="page-heading" style="margin-top:12px"><h1>${ongoing.company}</h1><p>${ongoing.role} · Ongoing</p></div>
+    <div class="detail stack"><section class="panel"><span class="badge green">Shortlist Declared</span>
+      <h2 style="margin-top:8px">You’ve been shortlisted</h2><p class="muted">View the full shortlist in the placement spreadsheet.</p>
+      <div class="cv-actions">${shortlistLink()}</div>
+    </section><section class="panel"><h2>Application timeline</h2><ol class="timeline">
+      <li><strong>Application submitted</strong> <small>· 07 Dec 2026</small></li>
+      <li><strong>Online assessment completed</strong> <small>· 14 Dec 2026</small></li>
+      <li><strong>Shortlist declared</strong> <small>· 21 Dec 2026</small></li>
+      <li><strong>Technical interview</strong> <small>· Schedule pending</small></li>
+    </ol></section></div>`;
+}
+
+function cv() {
+  return '<div class="profile-grid">' + [
+    ['♟', 'Personal Details', '<p>Krushnansh Meher</p><p>Student ID · 1252030009</p>'],
+    ['▰', 'Examination', '<p>Examination details pending.</p>'],
+    ['▰', 'Academics', '<p>VIT Pune · Academic year 2026–27</p>'],
+    ['✉', 'Address Details', '<p>Address details pending.</p>'],
+    ['♜', 'Upload CV', '<p id="cv-filename">Select your placement CV</p><label for="cv-file">PDF document</label><input id="cv-file" type="file" accept="application/pdf,.pdf">'],
+    ['♜', 'Offer Letter', '<p>No offer letter available.</p>']
+  ].map(([icon, title, body]) => `<details class="profile-tile"><summary><span class="profile-icon" aria-hidden="true">${icon}</span>${title}</summary>${body}</details>`).join('') + '</div>';
+}
+
+const pages = {
+  dashboard: companyTable, track: tracker, shortlist, cv,
+  apply: companyTable,
+  scheduled: () => heading('Scheduled', 'Upcoming recruitment events for the placement season.') + `<section class="panel"><div class="panel-head"><h2>January 2027</h2></div>${driveRows()}</section>`
+};
+
+function shortlistLink() {
+  return `<a class="btn" href="${SHORTLIST_URL}" target="_blank" rel="noopener noreferrer">See full shortlist</a>`;
+}
+
+function render() {
+  const fragment = location.hash.slice(1);
+  const page = Object.hasOwn(pages, fragment) ? fragment : 'dashboard';
+  main.innerHTML = pages[page]();
+  const activePage = page === 'shortlist' ? 'track' : page;
+  document.querySelectorAll('nav a').forEach(link => {
+    if (link.hash === '#' + activePage) link.setAttribute('aria-current', 'page');
+    else link.removeAttribute('aria-current');
+  });
+  if (page === 'cv' && cvName) document.querySelector('#cv-filename').textContent = cvName;
+}
+
+main.addEventListener('click', event => {
+  const button = event.target.closest('button[data-apply]');
+  if (!button || applied.has(button.dataset.apply)) return;
+  const role = openings.find(opening => opening.id === button.dataset.apply);
+  if (!role) return;
+  applied.add(role.id);
+  let saved = true;
+  try {
+    const latest = loadApplications();
+    applied.forEach(id => latest.add(id));
+    localStorage.setItem(storageKey, JSON.stringify([...latest]));
+    latest.forEach(id => applied.add(id));
+  } catch {
+    saved = false;
+  }
+  if (location.hash === '#track') render();
+  else location.hash = 'track';
+  showNotice(saved ? `Application submitted to ${role.company}.` : `Application added for this session. Browser storage is unavailable.`);
+});
+
+main.addEventListener('input', event => {
+  if (event.target.id !== 'company-search') return;
+  const query = event.target.value.trim().toLowerCase();
+  const rows = [...main.querySelectorAll('[data-company]')];
+  rows.forEach(row => { row.hidden = !row.textContent.toLowerCase().includes(query); });
+  document.querySelector('#search-empty').hidden = rows.some(row => !row.hidden);
+});
+
+main.addEventListener('change', event => {
+  if (event.target.id !== 'cv-file') return;
+  const file = event.target.files[0];
+  if (!file) return;
+  if (!/\.pdf$/i.test(file.name)) {
+    event.target.value = '';
+    showNotice('Select a PDF file.');
+    return;
+  }
+  cvName = file.name;
+  document.querySelector('#cv-filename').textContent = cvName;
+  showNotice('CV filename updated.');
+});
+
+window.addEventListener('hashchange', () => {
+  render();
+  window.scrollTo(0, 0);
+  const title = main.querySelector('h1');
+  title.tabIndex = -1;
+  title.focus({ preventScroll: true });
+});
+window.addEventListener('storage', event => {
+  if (event.key !== storageKey && event.key !== null) return;
+  applied.clear();
+  loadApplications().forEach(id => applied.add(id));
+  if (['', '#dashboard', '#apply', '#track'].includes(location.hash)) render();
+});
+document.querySelector('.menu-search').addEventListener('input', event => {
+  const query = event.target.value.toLowerCase();
+  document.querySelectorAll('nav a').forEach(link => {
+    link.hidden = !link.textContent.toLowerCase().includes(query);
+  });
+});
+render();
+</script>
+</body>
+</html>
