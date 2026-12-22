@@ -111,8 +111,8 @@ h1{font-size:25px;letter-spacing:-.02em}h2{font-size:17px}
 :root{--ink:#172d40;--paper:#fafafa;--line:#ddd;--blue:#173a58}
 body{font-family:"Arial Narrow",Arial,sans-serif;font-size:14px;color:#132b3e}
 .shell{display:block;padding-top:65px}
-aside{position:fixed;top:65px;bottom:0;left:0;width:80px;padding:10px 0;background:#fff;z-index:5;overflow:hidden;transition:width .16s;border-right:1px solid #ddd;gap:12px}
-aside:hover,aside:focus-within{width:267px;box-shadow:2px 0 8px #0001}
+aside{position:fixed;top:65px;bottom:0;left:0;width:80px;padding:10px 0;background:#fff;z-index:5;overflow-x:hidden;overflow-y:auto;border-right:1px solid #ddd;gap:12px}
+aside.expanded{width:267px;box-shadow:2px 0 8px #0001}
 .brand,.side-note{display:none}
 nav{gap:1px}nav a{white-space:nowrap;height:35px;border-radius:0 24px 24px 0;margin-right:7px;font-size:12px;padding:8px 0 8px 40px;gap:20px;font-weight:400;color:#355777}
 nav a span{width:14px;flex:none;display:inline-block;font-size:17px}
@@ -167,22 +167,33 @@ nav a[hidden]{display:none}
 .topbar{padding:0 10px;gap:12px}.header-brand strong{font-size:23px}.header-brand span{font-size:9px}
 .topbar>div.student-identity{font-size:12px;display:flex;align-items:flex-start;flex-direction:column;gap:3px}
 .student-identity span{max-width:100%}
-aside:hover,aside:focus-within{width:245px}
+aside.expanded{width:245px}
 nav a{gap:20px;text-align:left}
 }
+#menu-toggle{border:0;background:none;color:#355777;font-size:21px;align-self:center;min-height:36px;width:42px}
+aside nav{grid-template-columns:minmax(0,1fr)}
+aside nav a{margin:0 5px;padding:0;justify-content:center;border-radius:18px;height:40px}
+aside nav a span:first-child{width:22px;text-align:center;font-size:20px}
+aside nav a .nav-text{width:auto;font-size:13px}
+aside.expanded nav a{justify-content:flex-start;padding-left:14px;gap:12px}
+aside:not(.expanded) :is(.side-label,.menu-search,.nav-text){display:none}
+aside.expanded .menu-search{flex-shrink:0}
+.table-wrap{max-width:100%}
+@media(max-width:720px){.hero h1{font-size:21px}.banner{flex-wrap:wrap}.stats .stat{min-width:0;overflow-wrap:anywhere}.panel-head{flex-wrap:wrap}}
 </style>
 </head>
 <body>
 <div class="shell">
 <aside>
+  <button type="button" id="menu-toggle" aria-controls="portal-nav" aria-label="Toggle navigation" aria-expanded="false">☰</button>
   <div class="brand"><span class="seal" aria-hidden="true">VIT</span><div><strong>VIT Pune</strong><small>Training &amp; Placement</small></div></div>
-  <input class="menu-search" type="search" placeholder="Search menu..." aria-label="Search menu"><nav aria-label="Placement portal">
+  <input class="menu-search" type="search" placeholder="Search menu..." aria-label="Search menu"><nav id="portal-nav" aria-label="Placement portal">
     <p class="side-label">STUDENT</p>
-    <a href="#dashboard"><span aria-hidden="true">▣</span> Companies Dashboard</a>
-    <a href="#apply"><span aria-hidden="true">⊕</span> Apply New</a>
-    <a href="#scheduled"><span aria-hidden="true">▤</span> Scheduled Companies</a>
-    <a href="#track"><span aria-hidden="true">◷</span> Track Application</a>
-    <a href="#cv"><span aria-hidden="true">▧</span> Fill Profile / CV</a>
+    <a href="#dashboard" aria-label="Companies Dashboard" title="Companies Dashboard"><span aria-hidden="true">▣</span><span class="nav-text">Companies Dashboard</span></a>
+    <a href="#apply" aria-label="Apply New" title="Apply New"><span aria-hidden="true">⊕</span><span class="nav-text">Apply New</span></a>
+    <a href="#scheduled" aria-label="Scheduled Companies" title="Scheduled Companies"><span aria-hidden="true">▤</span><span class="nav-text">Scheduled Companies</span></a>
+    <a href="#track" aria-label="Track Application" title="Track Application"><span aria-hidden="true">◷</span><span class="nav-text">Track Application</span></a>
+    <a href="#cv" aria-label="Fill Profile / CV" title="Fill Profile / CV"><span aria-hidden="true">▧</span><span class="nav-text">Fill Profile / CV</span></a>
   </nav>
   <div class="side-note">Academic year 2026–27<br>Training &amp; Placement Office</div>
 </aside>
@@ -251,7 +262,7 @@ function driveRows() {
 
 function dashboard() {
   const available = openings.filter(role => !applied.has(role.id));
-  return `<section class="hero"><div><div class="eyebrow">Placement season 2026–27</div><h1>Welcome, Krushnansh.</h1><p>Apply for campus roles and keep track of your placement updates.</p></div><a class="btn light" href="#apply">Browse openings →</a></section>
+  return `<section class="hero"><div><div class="eyebrow">Placement season 2026–27</div><h1>Companies Dashboard</h1><p>Krushnansh Meher · VIT Pune</p></div><a class="btn light" href="#apply">Browse openings →</a></section>
     <div class="stats">
       <a class="stat" href="#apply"><span class="stat-icon" aria-hidden="true">⊕</span><div><strong>${available.length}</strong><small>Open opportunities</small></div></a>
       <a class="stat" href="#scheduled"><span class="stat-icon" aria-hidden="true">▤</span><div><strong>${drives.length}</strong><small>Scheduled drives</small></div></a>
@@ -273,8 +284,7 @@ function tracker() {
 }
 
 function companyTable() {
-  return 
-    `<section class="panel"><div class="search-box"><label for="company-search">Search</label><input id="company-search" type="search" placeholder="Company, position or location"></div>
+  return heading("Apply New", "Campus openings") + `<section class="panel"><div class="search-box"><label for="company-search">Search</label><input id="company-search" type="search" placeholder="Company, position or location"></div>
     <div class="table-wrap"><table class="company-table"><thead><tr><th>Company</th><th>Position</th><th>Location</th><th>Registration closes</th><th>Academic year</th><th>Application</th></tr></thead><tbody>${openings.map(role =>
       `<tr data-company><td><strong>${role.company}</strong></td><td>${role.role}</td><td>${role.location}</td><td>${role.deadline}</td><td>2026–27</td><td><button class="btn" data-apply="${role.id}" ${applied.has(role.id) ? 'disabled' : ''}>${applied.has(role.id) ? 'Applied' : 'Apply'}</button></td></tr>`
     ).join('')}</tbody></table></div><p id="search-empty" class="muted" hidden>No matching openings.</p></section>`;
@@ -305,7 +315,7 @@ function cv() {
 }
 
 const pages = {
-  dashboard: companyTable, track: tracker, shortlist, cv,
+  dashboard, track: tracker, shortlist, cv,
   apply: companyTable,
   scheduled: () => heading('Scheduled', 'Upcoming recruitment events for the placement season.') + `<section class="panel"><div class="panel-head"><h2>January 2027</h2></div>${driveRows()}</section>`
 };
@@ -371,7 +381,7 @@ main.addEventListener('change', event => {
 window.addEventListener('hashchange', () => {
   render();
   window.scrollTo(0, 0);
-  const title = main.querySelector('h1');
+  const title = main.querySelector('h1') || main;
   title.tabIndex = -1;
   title.focus({ preventScroll: true });
 });
@@ -381,7 +391,33 @@ window.addEventListener('storage', event => {
   loadApplications().forEach(id => applied.add(id));
   if (['', '#dashboard', '#apply', '#track'].includes(location.hash)) render();
 });
-document.querySelector('.menu-search').addEventListener('input', event => {
+const sidebar = document.querySelector('aside');
+const toggle = document.querySelector('#menu-toggle');
+const menuSearch = document.querySelector('.menu-search');
+
+function setMenuOpen(open) {
+  sidebar.classList.toggle('expanded', open);
+  toggle.setAttribute('aria-expanded', String(open));
+  toggle.textContent = open ? '×' : '☰';
+  if (!open) {
+    menuSearch.value = '';
+    sidebar.querySelectorAll('nav a').forEach(link => { link.hidden = false; });
+  }
+}
+
+toggle.addEventListener('click', () => setMenuOpen(!sidebar.classList.contains('expanded')));
+document.addEventListener('click', event => {
+  if (sidebar.classList.contains('expanded') && (!sidebar.contains(event.target) || event.target.closest('nav a'))) {
+    setMenuOpen(false);
+  }
+});
+document.addEventListener('keydown', event => {
+  if (event.key === 'Escape' && sidebar.classList.contains('expanded')) {
+    setMenuOpen(false);
+    toggle.focus();
+  }
+});
+menuSearch.addEventListener('input', event => {
   const query = event.target.value.toLowerCase();
   document.querySelectorAll('nav a').forEach(link => {
     link.hidden = !link.textContent.toLowerCase().includes(query);
