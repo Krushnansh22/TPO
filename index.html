@@ -173,7 +173,125 @@ nav a{gap:20px;text-align:left}
 #menu-toggle{border:0;background:none;color:#355777;font-size:21px;align-self:center;min-height:36px;width:42px}
 aside nav{grid-template-columns:minmax(0,1fr)}
 aside nav a{margin:0 5px;padding:0;justify-content:center;border-radius:18px;height:40px}
-aside nav a span:first-child{width:22px;text-align:center;font-size:20px}
+/* Font Awesome icon subset, copyright 2012–2018 Dave Gandy. SIL OFL 1.1.
+
+ PREAMBLE
+
+ The goals of the Open Font License (OFL) are
+ to stimulate worldwide development of collaborative font projects,
+ to support the font creation efforts
+ of academic and linguistic communities,
+ and to provide a free and open framework
+ in which fonts may be shared and improved
+ in partnership with others.
+
+ The OFL allows the licensed fonts
+ to be used, studied, modified and redistributed freely
+ as long as they are not sold by themselves.
+ The fonts, including any derivative works,
+ can be bundled, embedded, redistributed and/or sold with any software
+ provided that any reserved names are not used by derivative works.
+ The fonts and derivatives, however, cannot be released
+ under any other type of license.
+ The requirement for fonts to remain under this license
+ does not apply to any document created
+ using the fonts or their derivatives.
+
+ DEFINITIONS
+
+ "Font Software" refers to
+ the set of files released by the Copyright Holder(s)
+ under this license and clearly marked as such.
+ This may include source files, build scripts and documentation.
+
+ "Reserved Font Name" refers to
+ any names specified as such after the copyright statement(s).
+
+ "Original Version" refers to
+ the collection of Font Software components
+ as distributed by the Copyright Holder(s).
+
+ "Modified Version" refers to
+ any derivative made by adding to, deleting, or substituting --
+ in part or in whole --
+ any of the components of the Original Version,
+ by changing formats
+ or by porting the Font Software to a new environment.
+
+ "Author" refers to
+ any designer, engineer, programmer, technical writer
+ or other person who contributed to the Font Software.
+
+ PERMISSION & CONDITIONS
+
+ Permission is hereby granted, free of charge,
+ to any person obtaining a copy of the Font Software,
+ to use, study, copy, merge, embed, modify, redistribute,
+ and sell modified and unmodified copies of the Font Software,
+ subject to the following conditions:
+
+  1) Neither the Font Software nor any of its individual components,
+     in Original or Modified Versions,
+     may be sold by itself.
+  2) Original or Modified Versions of the Font Software
+     may be bundled, redistributed and/or sold with any software,
+     provided that each copy contains
+     the above copyright notice and this license.
+     These can be included either as stand-alone text files,
+     human-readable headers
+     or in the appropriate machine-readable metadata fields
+     within text or binary files
+     as long as those fields can be easily viewed by the user.
+  3) No Modified Version of the Font Software may use
+     the Reserved Font Name(s)
+     unless explicit written permission is granted
+     by the corresponding Copyright Holder.
+     This restriction only applies to the primary font name
+     as presented to the users.
+  4) The name(s) of the Copyright Holder(s)
+     or the Author(s) of the Font Software
+     shall not be used
+     to promote, endorse or advertise any Modified Version,
+     except to acknowledge the contribution(s)
+     of the Copyright Holder(s) and the Author(s)
+     or with their explicit written permission.
+  5) The Font Software,
+     modified or unmodified, in part or in whole,
+     must be distributed entirely under this license,
+     and must not be distributed under any other license.
+     The requirement for fonts to remain under this license
+     does not apply to any document created using the Font Software.
+
+ TERMINATION
+
+ This license becomes null and void
+ if any of the above conditions are not met.
+
+ DISCLAIMER
+
+ THE FONT SOFTWARE IS PROVIDED "AS IS",
+ WITHOUT WARRANTY OF ANY KIND, EXPRESS OR IMPLIED,
+ INCLUDING BUT NOT LIMITED TO
+ ANY WARRANTIES OF MERCHANTABILITY, FITNESS FOR A PARTICULAR PURPOSE
+ AND NONINFRINGEMENT OF COPYRIGHT, PATENT, TRADEMARK, OR OTHER RIGHT.
+ IN NO EVENT SHALL THE COPYRIGHT HOLDER BE LIABLE
+ FOR ANY CLAIM, DAMAGES OR OTHER LIABILITY,
+ INCLUDING ANY GENERAL, SPECIAL, INDIRECT, INCIDENTAL,
+ OR CONSEQUENTIAL DAMAGES,
+ WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE,
+ ARISING FROM, OUT OF THE USE OR INABILITY TO USE THE FONT SOFTWARE
+ OR FROM OTHER DEALINGS IN THE FONT SOFTWARE.
+*/
+@font-face{font-family:PortalIcons;src:url(data:font/woff;base64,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) format("woff")}
+.sidebar-icon{font:normal 17px/1 PortalIcons;display:inline-block;text-align:center;width:22px;flex:none}
+.icon-building::before{content:"\f1ad"}
+.icon-briefcase::before{content:"\f0b1"}
+.icon-calendar::before{content:"\f274"}
+.icon-tasks::before{content:"\f0ae"}
+.icon-profile::before{content:"\f2bc"}
+.icon-menu::before{content:"\f0c9"}
+#menu-toggle[aria-expanded="true"] .sidebar-icon::before{content:"\f00d"}
+
 aside nav a .nav-text{width:auto;font-size:13px}
 aside.expanded nav a{justify-content:flex-start;padding-left:14px;gap:12px}
 aside:not(.expanded) :is(.side-label,.menu-search,.nav-text){display:none}
@@ -185,15 +303,15 @@ aside.expanded .menu-search{flex-shrink:0}
 <body>
 <div class="shell">
 <aside>
-  <button type="button" id="menu-toggle" aria-controls="portal-nav" aria-label="Toggle navigation" aria-expanded="false">☰</button>
+  <button type="button" id="menu-toggle" aria-controls="portal-nav" aria-label="Toggle navigation" aria-expanded="false"><i class="sidebar-icon icon-menu" aria-hidden="true"></i></button>
   <div class="brand"><span class="seal" aria-hidden="true">VIT</span><div><strong>VIT Pune</strong><small>Training &amp; Placement</small></div></div>
   <input class="menu-search" type="search" placeholder="Search menu..." aria-label="Search menu"><nav id="portal-nav" aria-label="Placement portal">
     <p class="side-label">STUDENT</p>
-    <a href="#dashboard" aria-label="Companies Dashboard" title="Companies Dashboard"><span aria-hidden="true">▣</span><span class="nav-text">Companies Dashboard</span></a>
-    <a href="#apply" aria-label="Apply New" title="Apply New"><span aria-hidden="true">⊕</span><span class="nav-text">Apply New</span></a>
-    <a href="#scheduled" aria-label="Scheduled Companies" title="Scheduled Companies"><span aria-hidden="true">▤</span><span class="nav-text">Scheduled Companies</span></a>
-    <a href="#track" aria-label="Track Application" title="Track Application"><span aria-hidden="true">◷</span><span class="nav-text">Track Application</span></a>
-    <a href="#cv" aria-label="Fill Profile / CV" title="Fill Profile / CV"><span aria-hidden="true">▧</span><span class="nav-text">Fill Profile / CV</span></a>
+    <a href="#dashboard" aria-label="Companies Dashboard" title="Companies Dashboard"><i class="sidebar-icon icon-building" aria-hidden="true"></i><span class="nav-text">Companies Dashboard</span></a>
+    <a href="#apply" aria-label="Apply New" title="Apply New"><i class="sidebar-icon icon-briefcase" aria-hidden="true"></i><span class="nav-text">Apply New</span></a>
+    <a href="#scheduled" aria-label="Scheduled Companies" title="Scheduled Companies"><i class="sidebar-icon icon-calendar" aria-hidden="true"></i><span class="nav-text">Scheduled Companies</span></a>
+    <a href="#track" aria-label="Track Application" title="Track Application"><i class="sidebar-icon icon-tasks" aria-hidden="true"></i><span class="nav-text">Track Application</span></a>
+    <a href="#cv" aria-label="Fill Profile / CV" title="Fill Profile / CV"><i class="sidebar-icon icon-profile" aria-hidden="true"></i><span class="nav-text">Fill Profile / CV</span></a>
   </nav>
   <div class="side-note">Academic year 2026–27<br>Training &amp; Placement Office</div>
 </aside>
@@ -398,7 +516,6 @@ const menuSearch = document.querySelector('.menu-search');
 function setMenuOpen(open) {
   sidebar.classList.toggle('expanded', open);
   toggle.setAttribute('aria-expanded', String(open));
-  toggle.textContent = open ? '×' : '☰';
   if (!open) {
     menuSearch.value = '';
     sidebar.querySelectorAll('nav a').forEach(link => { link.hidden = false; });
