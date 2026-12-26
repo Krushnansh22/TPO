@@ -289,6 +289,11 @@ aside nav a{margin:0 5px;padding:0;justify-content:center;border-radius:18px;hei
 .icon-calendar::before{content:"\f274"}
 .icon-tasks::before{content:"\f0ae"}
 .icon-profile::before{content:"\f2bc"}
+.schedule-notice{border-left:4px solid #2f637f}
+.schedule-notice p{margin:8px 0}
+.schedule-notice dl{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:14px;margin:16px 0}
+.schedule-notice dt{color:var(--muted);font-size:13px}
+.schedule-notice dd{margin:2px 0 0;font-weight:700}
 .icon-menu::before{content:"\f0c9"}
 #menu-toggle[aria-expanded="true"] .sidebar-icon::before{content:"\f00d"}
 
@@ -311,6 +316,7 @@ aside.expanded .menu-search{flex-shrink:0}
     <a href="#apply" aria-label="Apply New" title="Apply New"><i class="sidebar-icon icon-briefcase" aria-hidden="true"></i><span class="nav-text">Apply New</span></a>
     <a href="#scheduled" aria-label="Scheduled Companies" title="Scheduled Companies"><i class="sidebar-icon icon-calendar" aria-hidden="true"></i><span class="nav-text">Scheduled Companies</span></a>
     <a href="#track" aria-label="Track Application" title="Track Application"><i class="sidebar-icon icon-tasks" aria-hidden="true"></i><span class="nav-text">Track Application</span></a>
+    <a href="#notifications" aria-label="Notifications" title="Notifications"><i class="sidebar-icon icon-calendar" aria-hidden="true"></i><span class="nav-text">Notifications</span></a>
     <a href="#cv" aria-label="Fill Profile / CV" title="Fill Profile / CV"><i class="sidebar-icon icon-profile" aria-hidden="true"></i><span class="nav-text">Fill Profile / CV</span></a>
   </nav>
   <div class="side-note">Academic year 2026–27<br>Training &amp; Placement Office</div>
@@ -337,6 +343,7 @@ const drives = [
   { day: '09', company: 'Asterwheel Mobility', round: 'Pre-placement talk', time: '2:00 PM IST', venue: 'Seminar Hall, VIT Pune' }
 ];
 const ongoing = { company: 'Crestline Digital', initials: 'CD', role: 'Associate Software Engineer' };
+const pptRound = { previousDates: '29–30 Dec 2026', revisedDates: '30–31 Dec 2026' };
 const storageKey = 'vit-placement-demo.applications.v1';
 const main = document.querySelector('#main');
 const notice = document.querySelector('#notice');
@@ -413,13 +420,30 @@ function shortlist() {
     <div class="detail stack"><section class="panel"><span class="badge green">Shortlist Declared</span>
       <h2 style="margin-top:8px">You’ve been shortlisted</h2><p class="muted">View the full shortlist in the placement spreadsheet.</p>
       <div class="cv-actions">${shortlistLink()}</div>
+    </section><section class="panel schedule-notice">
+      <h2>PPT Round schedule updated</h2>
+      <p>The PPT Round has moved from ${pptRound.previousDates} to <strong>${pptRound.revisedDates}</strong>.</p>
+      <a class="link" href="#notifications">View the updated circular →</a>
     </section><section class="panel"><h2>Application timeline</h2><ol class="timeline">
       <li><strong>Application submitted</strong> <small>· 07 Dec 2026</small></li>
       <li><strong>Online assessment completed</strong> <small>· 14 Dec 2026</small></li>
       <li><strong>Shortlist declared</strong> <small>· 21 Dec 2026</small></li>
-      <li><strong>PPT Round</strong> <small>· 29 - 30 Dec 2026</small></li>
+      <li><strong>PPT Round</strong> <small>· ${pptRound.revisedDates}</small></li>
       <li><strong>Technical interview</strong> <small>· Schedule pending</small></li>
     </ol></section></div>`;
+}
+
+function notifications() {
+  return heading('Notifications', 'Placement circulars') + `<article class="panel detail schedule-notice">
+    <p class="eyebrow">Schedule circular · ${ongoing.company}</p>
+    <h2>Revised PPT Round schedule</h2>
+    <p>Shortlisted candidates should follow the revised dates for the PPT Round.</p>
+    <dl>
+      <div><dt>Previous dates</dt><dd>${pptRound.previousDates}</dd></div>
+      <div><dt>Revised dates</dt><dd>${pptRound.revisedDates}</dd></div>
+    </dl>
+    <a class="link" href="#shortlist">View shortlist and application timeline →</a>
+  </article>`;
 }
 
 function cv() {
@@ -434,7 +458,7 @@ function cv() {
 }
 
 const pages = {
-  dashboard, track: tracker, shortlist, cv,
+  dashboard, track: tracker, shortlist, notifications, cv,
   apply: companyTable,
   scheduled: () => heading('Scheduled', 'Upcoming recruitment events for the placement season.') + `<section class="panel"><div class="panel-head"><h2>January 2027</h2></div>${driveRows()}</section>`
 };
